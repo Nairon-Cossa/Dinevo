@@ -1,0 +1,5 @@
+import {list,rec,put,now} from '../db.js';
+import {fail} from '../security.js';
+export function attachSession(db,t,table){return list(db,t,'tableSessions').find(x=>x.tableId===table.id&&x.status==='open')||put(db,t,'tableSessions',{tableId:table.id,table:table.name,branch:table.branch||'',status:'open',openedAt:now()});}
+export function consumeRecipe(db,t,product,qty){const recipe=list(db,t,'recipes').find(x=>x.product===product);if(!recipe)return [];const used=[];for(const i of recipe.ingredients){const s=rec(db,t,'stock',i.id),amount=i.qty*qty;if(!s||s.quantity<amount)fail(409,'Stock insuficiente: '+(s?.name||'ingrediente'));put(db,t,'stock',{...s,quantity:s.quantity-amount},s.id);put(db,t,'movements',{item:s.name,delta:-amount,reason:'Pedido'});used.push({id:s.id,qty:amount,cost:s.cost*amount});}return used;}
+export function restoreRecipe(db,t,used){for(const i of used){const s=rec(db,t,'stock',i.id);if(s){put(db,t,'stock',{...s,quantity:s.quantity+i.qty},s.id);put(db,t,'movements',{item:s.name,delta:i.qty,reason:'Cancelamento'});}}}

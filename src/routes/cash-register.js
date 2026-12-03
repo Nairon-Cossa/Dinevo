@@ -1,0 +1,9 @@
+import {route} from '../router.js';
+import {auth,fail,integer,str,choice} from '../security.js';
+import {list,put,tx,now,audit} from '../db.js';
+import {openRegister,cashEntry,registerSummary} from '../services/cash.js';
+const roles=['owner','manager','cashier'];
+route('GET','/api/manage/cash-register',c=>{const t=auth(c,'payments',roles);return list(c.db,t,'cashRegisters').filter(r=>(r.actor===c.user.id&&(!c.branch||r.branch===c.branch))||(!c.branch&&['owner','manager'].includes(c.user.role))).map(r=>registerSummary(c.db,t,r));});
+route('POST','/api/manage/cash-register/open',c=>{const t=auth(c,'payments',roles);return tx(c.db,()=>{if(openRegister(c.db,t,c.user.id))fail(409,'Já existe uma caixa aberta.');const r=put(c.db,t,'cashRegisters',{actor:c.user.id,name:c.user.name,branch:c.branch||'',opening:integer(c.body.opening),status:'open',openedAt:now()});audit(c.db,t,c.user.id,'cash.opened',r.id);return r;});});
+route('POST','/api/manage/cash-register/movement',c=>{const t=auth(c,'payments',roles);return tx(c.db,()=>{const r=openRegister(c.db,t,c.user.id);if(!r)fail(409,'Abra a caixa primeiro.');const amount=integer(c.body.amount,1),kind=choice(c.body.kind,['in','out']),reason=str(c.body.reason,200,3);if(kind==='out'&&registerSummary(c.db,t,r).expected<amount)fail(409,'Saldo de caixa insuficiente.');return cashEntry(c.db,t,c.user.id,kind==='in'?amount:-amount,kind,reason,r.branch);});});
+route('POST','/api/manage/cash-register/close',c=>{const t=auth(c,'payments',roles);return tx(c.db,()=>{const r=openRegister(c.db,t,c.user.id);if(!r)fail(409,'Não existe caixa aberta.');const expected=registerSummary(c.db,t,r).expected,counted=integer(c.body.counted),difference=counted-expected;const reason=str(c.body.reason||'',200,difference?3:0);const closed=put(c.db,t,'cashRegisters',{...r,status:'closed',expected,counted,difference,reason,closedAt:now()},r.id);audit(c.db,t,c.user.id,'cash.closed',r.id);return closed;});});

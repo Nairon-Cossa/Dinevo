@@ -1,0 +1,2 @@
+import {mkdirSync,readdirSync,unlinkSync,statSync} from 'node:fs';import {resolve} from 'node:path';
+export function backup(db,dir=process.env.BACKUP_DIR||'./backups'){mkdirSync(dir,{recursive:true,mode:0o700});const path=resolve(dir,'dinevo-'+new Date().toISOString().replace(/[:.]/g,'-')+'.sqlite');db.prepare('VACUUM INTO ?').run(path);const files=readdirSync(dir).filter(x=>/^dinevo-.*\.sqlite$/.test(x)).map(x=>({path:resolve(dir,x),time:statSync(resolve(dir,x)).mtimeMs})).sort((a,b)=>b.time-a.time);for(const f of files.slice(14))unlinkSync(f.path);return path;}

@@ -1,0 +1,316 @@
+
+> dinevo@2.0.2 test
+> node --test tests/*.test.js
+
+TAP version 13
+# (node:11073) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: meal modifiers enforced by server, prices and table identity preserved
+ok 1 - meal modifiers enforced by server, prices and table identity preserved
+  ---
+  duration_ms: 199.287655
+  type: 'test'
+  ...
+# Subtest: first visit offer, owner-bound voucher, cancellation release and no reuse
+ok 2 - first visit offer, owner-bound voucher, cancellation release and no reuse
+  ---
+  duration_ms: 32.800841
+  type: 'test'
+  ...
+# Subtest: referral is awarded after referred member makes first confirmed purchase
+ok 3 - referral is awarded after referred member makes first confirmed purchase
+  ---
+  duration_ms: 70.174455
+  type: 'test'
+  ...
+# Subtest: gift card is prepaid credit, cannot overspend and only redeem once per amount
+ok 4 - gift card is prepaid credit, cannot overspend and only redeem once per amount
+  ---
+  duration_ms: 10.629762
+  type: 'test'
+  ...
+# Subtest: verified refund recorded once and included in finance
+ok 5 - verified refund recorded once and included in finance
+  ---
+  duration_ms: 5.927582
+  type: 'test'
+  ...
+# Subtest: supplier receiving updates stock and cannot be applied twice
+ok 6 - supplier receiving updates stock and cannot be applied twice
+  ---
+  duration_ms: 10.994264
+  type: 'test'
+  ...
+# Subtest: MFA activation and recovery tokens are one-use; missing authenticator denied
+ok 7 - MFA activation and recovery tokens are one-use; missing authenticator denied
+  ---
+  duration_ms: 177.069335
+  type: 'test'
+  ...
+# Subtest: backup is restorable and new paid-plan endpoints deny Starter
+ok 8 - backup is restorable and new paid-plan endpoints deny Starter
+  ---
+  duration_ms: 13.153264
+  type: 'test'
+  ...
+# (node:11074) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: static path boundary works with Windows and POSIX paths
+ok 9 - static path boundary works with Windows and POSIX paths
+  ---
+  duration_ms: 0.778427
+  type: 'test'
+  ...
+# Subtest: frontend documents and static assets are served
+ok 10 - frontend documents and static assets are served
+  ---
+  duration_ms: 54.107165
+  type: 'test'
+  ...
+# (node:11075) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: gateway validation rejects wrong amounts and unsafe checkout hosts
+ok 11 - gateway validation rejects wrong amounts and unsafe checkout hosts
+  ---
+  duration_ms: 0.963623
+  type: 'test'
+  ...
+# Subtest: mock provider confirmation settles order only once and renews paid subscription only once
+ok 12 - mock provider confirmation settles order only once and renews paid subscription only once
+  ---
+  duration_ms: 29.290083
+  type: 'test'
+  ...
+# Subtest: granular employee permissions can narrow but never expand the role or plan
+ok 13 - granular employee permissions can narrow but never expand the role or plan
+  ---
+  duration_ms: 95.201465
+  type: 'test'
+  ...
+# Subtest: staff order retry is idempotent when payload and actor match
+ok 14 - staff order retry is idempotent when payload and actor match
+  ---
+  duration_ms: 180.111393
+  type: 'test'
+  ...
+# (node:11106) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: onboarding reflects actual identity, available products and active tables
+ok 15 - onboarding reflects actual identity, available products and active tables
+  ---
+  duration_ms: 0.872768
+  type: 'test'
+  ...
+# Subtest: sales chart includes zero-sale dates and rejects unsupported ranges
+ok 16 - sales chart includes zero-sale dates and rejects unsupported ranges
+  ---
+  duration_ms: 1.311379
+  type: 'test'
+  ...
+# Subtest: commercial homepage, login and signup are separate documents with correct actions
+ok 17 - commercial homepage, login and signup are separate documents with correct actions
+  ---
+  duration_ms: 38.748553
+  type: 'test'
+  ...
+# (node:11117) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: branch-scoped cashier cannot see or mutate other branch orders or central customer records
+ok 18 - branch-scoped cashier cannot see or mutate other branch orders or central customer records
+  ---
+  duration_ms: 265.343514
+  type: 'test'
+  ...
+# Subtest: cash register includes only confirmed receipts and records discrepancy on closing
+ok 19 - cash register includes only confirmed receipts and records discrepancy on closing
+  ---
+  duration_ms: 16.893874
+  type: 'test'
+  ...
+# Subtest: partial refunds cap each method and total, prevent duplicate references and update accounting
+ok 20 - partial refunds cap each method and total, prevent duplicate references and update accounting
+  ---
+  duration_ms: 25.904349
+  type: 'test'
+  ...
+# Subtest: queued POS request cannot silently move to a different table session; exact replay is idempotent
+ok 21 - queued POS request cannot silently move to a different table session; exact replay is idempotent
+  ---
+  duration_ms: 9.863182
+  type: 'test'
+  ...
+# Subtest: webhook requires valid signature even with known payment id
+ok 22 - webhook requires valid signature even with known payment id
+  ---
+  duration_ms: 3.554614
+  type: 'test'
+  ...
+# Subtest: management AI requires plan, permission, explicit consent and configured provider
+ok 23 - management AI requires plan, permission, explicit consent and configured provider
+  ---
+  duration_ms: 4.450196
+  type: 'test'
+  ...
+# Subtest: MFA emergency recovery codes are hashed, single-use and rotated
+ok 24 - MFA emergency recovery codes are hashed, single-use and rotated
+  ---
+  duration_ms: 2.802175
+  type: 'test'
+  ...
+# Subtest: restore validates the backup and retains the previous database
+ok 25 - restore validates the backup and retains the previous database
+  ---
+  duration_ms: 117.665961
+  type: 'test'
+  ...
+# Subtest: PostgreSQL staging export preserves quoted data and refuses overwriting an existing file
+ok 26 - PostgreSQL staging export preserves quoted data and refuses overwriting an existing file
+  ---
+  duration_ms: 87.038617
+  type: 'test'
+  ...
+# (node:11128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: anonymous and tenant users cannot use platform console
+ok 27 - anonymous and tenant users cannot use platform console
+  ---
+  duration_ms: 399.884902
+  type: 'test'
+  ...
+# Subtest: starter denies orders, AI, stock and campaigns even by direct API
+ok 28 - starter denies orders, AI, stock and campaigns even by direct API
+  ---
+  duration_ms: 14.531713
+  type: 'test'
+  ...
+# Subtest: catalogue, QR and cross tenant isolation
+ok 29 - catalogue, QR and cross tenant isolation
+  ---
+  duration_ms: 33.701139
+  type: 'test'
+  ...
+# Subtest: public order prices calculated server side, stock atomically decremented, private tracking
+ok 30 - public order prices calculated server side, stock atomically decremented, private tracking
+  ---
+  duration_ms: 9.87783
+  type: 'test'
+  ...
+# Subtest: kitchen staff can progress orders but cannot read sales or settings
+ok 31 - kitchen staff can progress orders but cannot read sales or settings
+  ---
+  duration_ms: 107.977949
+  type: 'test'
+  ...
+# Subtest: cashier reconciliation, exact amount, no duplicate payment, loyalty and redemption
+ok 32 - cashier reconciliation, exact amount, no duplicate payment, loyalty and redemption
+  ---
+  duration_ms: 11.810147
+  type: 'test'
+  ...
+# Subtest: cancellation restores stock; invalid transitions and wrong tenant rejected
+ok 33 - cancellation restores stock; invalid transitions and wrong tenant rejected
+  ---
+  duration_ms: 6.353925
+  type: 'test'
+  ...
+# Subtest: downgrade and suspension effective immediately, renewal restores access
+ok 34 - downgrade and suspension effective immediately, renewal restores access
+  ---
+  duration_ms: 8.808575
+  type: 'test'
+  ...
+# Subtest: expiry disables both customer and staff access
+ok 35 - expiry disables both customer and staff access
+  ---
+  duration_ms: 2.3812
+  type: 'test'
+  ...
+# Subtest: reservations and service calls
+ok 36 - reservations and service calls
+  ---
+  duration_ms: 6.018418
+  type: 'test'
+  ...
+# Subtest: cross-site write rejected and passwords not exposed
+ok 37 - cross-site write rejected and passwords not exposed
+  ---
+  duration_ms: 1.978942
+  type: 'test'
+  ...
+# Subtest: AI mode without credentials is explicitly catalog-only; campaign cannot pretend delivery
+ok 38 - AI mode without credentials is explicitly catalog-only; campaign cannot pretend delivery
+  ---
+  duration_ms: 4.500751
+  type: 'test'
+  ...
+# Subtest: image upload is tenant-authenticated and only accepted image types can be served
+ok 39 - image upload is tenant-authenticated and only accepted image types can be served
+  ---
+  duration_ms: 3.3835
+  type: 'test'
+  ...
+# Subtest: public marketing opt-out requires the private order token
+ok 40 - public marketing opt-out requires the private order token
+  ---
+  duration_ms: 6.47107
+  type: 'test'
+  ...
+# (node:11139) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: self-service registration creates only a Starter trial and rejects duplicate account
+ok 41 - self-service registration creates only a Starter trial and rejects duplicate account
+  ---
+  duration_ms: 140.116306
+  type: 'test'
+  ...
+# Subtest: customer account is isolated and cannot access management
+ok 42 - customer account is isolated and cannot access management
+  ---
+  duration_ms: 49.149446
+  type: 'test'
+  ...
+# Subtest: recipe stock, server-priced QR order, table grouping and split payment
+ok 43 - recipe stock, server-priced QR order, table grouping and split payment
+  ---
+  duration_ms: 24.401045
+  type: 'test'
+  ...
+# Subtest: member reward requires an expiring single-use code, and feedback is restricted to paid orders
+ok 44 - member reward requires an expiring single-use code, and feedback is restricted to paid orders
+  ---
+  duration_ms: 16.445948
+  type: 'test'
+  ...
+# Subtest: repeat visit counts distinct business days, and anonymous phone cannot credit a member
+ok 45 - repeat visit counts distinct business days, and anonymous phone cannot credit a member
+  ---
+  duration_ms: 13.369645
+  type: 'test'
+  ...
+# Subtest: table transfer updates kitchen identity and cancelled order restores recipe stock
+ok 46 - table transfer updates kitchen identity and cancelled order restores recipe stock
+  ---
+  duration_ms: 13.131512
+  type: 'test'
+  ...
+# Subtest: new public registration document and scripts load
+ok 47 - new public registration document and scripts load
+  ---
+  duration_ms: 17.183455
+  type: 'test'
+  ...
+# Subtest: automatic retention rules require approved integration configuration and enforce plan restrictions
+ok 48 - automatic retention rules require approved integration configuration and enforce plan restrictions
+  ---
+  duration_ms: 8.153421
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1298.049675

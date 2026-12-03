@@ -1,0 +1,20 @@
+services:
+  dinevo:
+    build: .
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      BACKUP_DIR: /app/data/backups
+    volumes:
+      - dinevo_data:/app/data
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3000:3000'
+    healthcheck:
+      test: ['CMD','node','-e','fetch("http://127.0.0.1:3000/health").then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  dinevo_data:

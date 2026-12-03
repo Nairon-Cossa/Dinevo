@@ -1,0 +1,2 @@
+import {route} from '../router.js';import {auth,fail} from '../security.js';import {rec} from '../db.js';import QR from '../vendor/QRCode/index.js';import EC from '../vendor/QRCode/QRErrorCorrectLevel.js';
+route('GET','/api/manage/qr/:id',c=>{const t=auth(c,'menu'),tb=rec(c.db,t,'tables',c.params.id);if(!tb)fail(404,'Mesa inválida');const url=(process.env.PUBLIC_URL||`http://${c.req.headers.host}`)+`/r/${c.tenant.slug}?table=${tb.id}`;const qr=new QR(-1,EC.M);qr.addData(url);qr.make();return {url,matrix:qr.modules};});

@@ -1,0 +1,15 @@
+
+> dinevo@2.0.2 test:load
+> node scripts/load-smoke.js
+
+(node:11207) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "requests": 200,
+  "concurrent": 20,
+  "menuItems": 100,
+  "failed": 0,
+  "elapsedMs": 266,
+  "p95Ms": 36,
+  "note": "Local single-process, in-memory database; excludes internet and payment providers."
+}

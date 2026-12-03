@@ -1,0 +1,1 @@
+import {openDB} from '../src/db.js';import {mkdirSync} from 'node:fs';import {resolve} from 'node:path';const db=openDB();mkdirSync('backups',{recursive:true});const dest=resolve('backups',`dinevo-${new Date().toISOString().replace(/[:.]/g,'-')}.sqlite`);db.prepare('VACUUM INTO ?').run(dest);db.close();console.log(dest);

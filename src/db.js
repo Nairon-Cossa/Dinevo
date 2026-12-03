@@ -1,0 +1,37 @@
+import {DatabaseSync} from 'node:sqlite';
+import {mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {randomUUID} from 'node:crypto';
+export const id=()=>randomUUID();
+export const now=()=>Date.now();
+export function openDB(path){if(!path){const dir=process.env.DATA_DIR||'./data';mkdirSync(dir,{recursive:true});path=join(dir,'dinevo.sqlite');}const db=new DatabaseSync(path);db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
+CREATE TABLE IF NOT EXISTS migrations(version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS tenants(id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, plan TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', paid_until INTEGER, settings TEXT NOT NULL DEFAULT '{}', created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, tenant_id TEXT REFERENCES tenants(id), email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL, password TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL REFERENCES tenants(id), kind TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS records_scope ON records(tenant_id,kind,created);
+CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,tenant_id TEXT, actor TEXT, action TEXT NOT NULL, target TEXT, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS audit_scope ON audit(tenant_id,created);
+CREATE TABLE IF NOT EXISTS secrets(tenant_id TEXT NOT NULL REFERENCES tenants(id),name TEXT NOT NULL,value TEXT NOT NULL,PRIMARY KEY(tenant_id,name));
+CREATE TABLE IF NOT EXISTS members(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL REFERENCES tenants(id),email TEXT NOT NULL,name TEXT NOT NULL,phone TEXT NOT NULL,password TEXT NOT NULL,consent INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL,UNIQUE(tenant_id,email));
+CREATE TABLE IF NOT EXISTS guest_sessions(token TEXT PRIMARY KEY,member_id TEXT NOT NULL REFERENCES members(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS user_permissions(user_id TEXT PRIMARY KEY REFERENCES users(id),features TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS account_tokens(token TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),purpose TEXT NOT NULL,expires INTEGER NOT NULL,created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS verified_emails(user_id TEXT PRIMARY KEY REFERENCES users(id),verified_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS user_mfa(user_id TEXT PRIMARY KEY REFERENCES users(id),secret TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 0,last_step INTEGER NOT NULL DEFAULT -1,created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS mfa_recovery(user_id TEXT NOT NULL REFERENCES users(id),digest TEXT NOT NULL,PRIMARY KEY(user_id,digest));
+CREATE TABLE IF NOT EXISTS user_branches(user_id TEXT PRIMARY KEY REFERENCES users(id),branch_id TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS records_scope_updated ON records(tenant_id,kind,updated);
+INSERT OR IGNORE INTO migrations VALUES(1,unixepoch()*1000);
+INSERT OR IGNORE INTO migrations VALUES(2,unixepoch()*1000);`);return db;}
+export const get=(db,sql,...args)=>db.prepare(sql).get(...args);
+export const all=(db,sql,...args)=>db.prepare(sql).all(...args);
+export const run=(db,sql,...args)=>db.prepare(sql).run(...args);
+export const tx=(db,fn)=>{db.exec('BEGIN IMMEDIATE');try{const result=fn();db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}};
+const decode=r=>r&&({...JSON.parse(r.data),id:r.id,created:r.created,updated:r.updated});
+export const list=(db,t,k)=>all(db,'SELECT * FROM records WHERE tenant_id=? AND kind=? ORDER BY created DESC, id DESC',t,k).map(decode);
+export const rec=(db,t,k,i)=>decode(get(db,'SELECT * FROM records WHERE tenant_id=? AND kind=? AND id=?',t,k,i));
+export function put(db,t,k,data,i=id()){const existing=rec(db,t,k,i);const clean={...data};delete clean.id;delete clean.created;delete clean.updated;if(existing)run(db,'UPDATE records SET data=?,updated=? WHERE tenant_id=? AND kind=? AND id=?',JSON.stringify(clean),now(),t,k,i);else run(db,'INSERT INTO records VALUES(?,?,?,?,?,?)',i,t,k,JSON.stringify(clean),now(),now());return rec(db,t,k,i);}
+export const del=(db,t,k,i)=>run(db,'DELETE FROM records WHERE tenant_id=? AND kind=? AND id=?',t,k,i);
+export const audit=(db,t,a,action,target='')=>run(db,'INSERT INTO audit VALUES(?,?,?,?,?,?)',id(),t,a,action,target,now());
