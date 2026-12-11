@@ -1,0 +1,54 @@
+
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "buildCommand": "node --check src/postgres/server.js",
+    "outputDirectory": "public",
+    "functions": {
+        "api/index.js": {
+            "maxDuration": 60,
+            "includeFiles": "public/**"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/health",
+            "destination": "/api/index?__dinevo_path=/health"
+        },
+        {
+            "source": "/media/:id",
+            "destination": "/api/index?__dinevo_path=/media/:id"
+        },
+        {
+            "source": "/api/:path*",
+            "destination": "/api/index?__dinevo_path=/api/:path*"
+        },
+        {
+            "source": "/app/:path*",
+            "destination": "/app.html"
+        },
+        {
+            "source": "/r/:path*",
+            "destination": "/restaurant.html"
+        }
+    ],
+    "headers": [
+        {
+            "source": "/(.*)",
+            "headers": [
+                {
+                    "key": "X-Content-Type-Options",
+                    "value": "nosniff"
+                },
+                {
+                    "key": "X-Frame-Options",
+                    "value": "DENY"
+                },
+                {
+                    "key": "Referrer-Policy",
+                    "value": "no-referrer"
+                }
+            ]
+        }
+    ]
+}

@@ -4,15 +4,20 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "22.x"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/server.js",
-    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/postgres/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/postgres/server.js",
     "test": "node --test tests/*.test.js",
     "setup": "node --env-file-if-exists=.env scripts/setup.js",
     "backup": "node --env-file-if-exists=.env scripts/backup.js",
     "restore": "node --env-file-if-exists=.env scripts/restore.js",
-    "test:load": "node scripts/load-smoke.js"
+    "test:load": "node scripts/load-smoke.js",
+    "start:sqlite": "node --env-file-if-exists=.env src/server.js",
+    "test:http": "node --env-file=.env scripts/test-postgres-http.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }
